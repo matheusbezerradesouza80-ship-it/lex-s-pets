@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex's Pets | E-commerce WhatsApp PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Alex.css">
+</head>
+<body data-theme="light">
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+    <!-- WhatsApp Flutuante (11) 96502-6406 -->
+    <a href="https://wa.me/5511965026406?text=Oi!%20Vi%20a%20Lex's%20Pets!" 
+       class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Top Bar SIMPLES -->
+    <div class="top-bar">
+        <div class="container">
+            <button class="top-link" onclick="openWhatsApp()">📱 WhatsApp</button>
+            <div class="top-links">
+                <button class="top-link" onclick="openWhatsApp()">💬 Atendimento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-main">
+            <!-- LOGO LEX'S PETS -->
+            <a href="#home" class="logo">🐾 Lex's Pets</a>
+            
+            <!-- Search -->
+            <div class="search-container">
+                <input type="search" id="searchInput" placeholder="🔍 Nutrive, Performa, Unic...">
+                <button class="search-btn" onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <!-- CADASTRO WHATSAPP -->
+                <button class="user-login" id="userLogin">
+                    <i class="far fa-user"></i>
+                    <span>👤 <strong>Cadastrar</strong><br>via WhatsApp</span>
+                </button>
+                
+                <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+                    🛒 (<span id="cartCounter">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Ordenação SEM PREÇO -->
+        <div class="header-filters">
+            <div class="sort-container">
+                <select id="sortSelect" onchange="sortProducts()">
+                    <option value="relevancia">⭐ Relevância</option>
+                    <option value="novidades">🆕 Novidades</option>
+                    <option value="mais-vendidos">🔥 Mais Vendidos</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Nav Categorias SEM Pássaro/Peixe -->
+        <nav class="nav-cats">
+            <ul>
+                <li data-category="caes">🐕 CÃES</li>
+                <li data-category="gatos" class="active">🐱 GATOS</li>
+                <li data-category="ofertas" class="offers">
+                    🔥 OFERTAS <span class="promo-timer" id="promoTimer">03:47:22</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Tudo para <br><span class="hero-highlight">seus pets</span></h1>
+                <p>📱 <strong>Compre pelo WhatsApp</strong> | (11) 96502-6406</p>
+            </div>
+        </div>
+
+        <!-- Layout Principal -->
+        <main class="main-layout">
+            <aside class="filters-sidebar">
+                <!-- APENAS Marcas -->
+                <div class="filter-box">
+                    <h4>🏷️ Marcas</h4>
+                    <ul class="filter-list">
+                        <li><label><input type="checkbox" value="nutrive"> Nutrive</label></li>
+                        <li><label><input type="checkbox" value="performa"> Performa</label></li>
+                        <li><label><input type="checkbox" value="unic"> Unic</label></li>
+                    </ul>
+                </div>
+                <button class="clear-all" onclick="limparFiltros()">🧹 Limpar</button>
+            </aside>
+
+            <!-- Produtos -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 id="categoryTitle">Gatos <span id="resultsCount">(7 produtos)</span></h2>
+                </div>
+                <div class="product-grid" id="productGrid">
+                    <!-- Produtos via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Carrinho WhatsApp -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-header">
+            <h3>🛒 Seu Carrinho (<span id="cartCount">0</span>)</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cart-list"></div>
+        <div class="cart-footer">
+            <button class="buy-btn checkout-btn" onclick="finalizarCompra()">
+                💬 FINALIZAR NO WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <section><h5>🐾 Lex's Pets</h5><p>São Paulo - SP</p></section>
+            <section><h5>📞 WhatsApp</h5><p><strong>(11) 96502-6406</strong></p></section>
+            <section><h5>🚚 Entrega</h5><p>Regiões SP | Rápida</p></section>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</body>
+</html>
